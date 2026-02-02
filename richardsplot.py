@@ -50,10 +50,7 @@ pgf_with_latex = {                      # setup matplotlib to use latex for outp
     'xtick.major.pad':8,               # distance between box and numbers
     'ytick.major.pad':8,
     "figure.figsize": figsze(1,1),     # default fig size of 0.9 textwidth
-    "pgf.preamble": [
-        r"\usepackage[utf8x]{inputenc}",    # use utf8 fonts because your computer can handle it
-        r"\usepackage[T1]{fontenc}",        # plots will be generated using this preamble
-        ]
+    "pgf.preamble": r"\usepackage[utf8x]{inputenc}, \usepackage[T1]{fontenc}",
     }
 
 mpl.rcParams.update(pgf_with_latex)
