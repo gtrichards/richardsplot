@@ -50,10 +50,12 @@ pgf_with_latex = {                      # setup matplotlib to use latex for outp
     'xtick.major.pad':8,               # distance between box and numbers
     'ytick.major.pad':8,
     "figure.figsize": figsze(1,1),     # default fig size of 0.9 textwidth
-    "pgf.preamble": [
+    # matplotlib took a list here until 3.3 and has required a single string
+    # since; joining with newlines is the documented equivalent.
+    "pgf.preamble": "\n".join([
         r"\usepackage[utf8x]{inputenc}",    # use utf8 fonts because your computer can handle it
         r"\usepackage[T1]{fontenc}",        # plots will be generated using this preamble
-        ]
+        ]),
     }
 
 mpl.rcParams.update(pgf_with_latex)
